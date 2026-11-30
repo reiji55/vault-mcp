@@ -28,6 +28,9 @@ Dropbox の公式コネクタには「上書き・一部編集」が無く、直
 - `vault_write` は rev を渡さないと新規作成しかしない。既にあるファイルを rev なしで潰すことはできない。
 - `vault_edit` は置き換え元が1箇所に定まらないと止まる。複数の置き換えは全部当たったときだけ保存する。
 - 保存は `mute: true`（Dropbox の通知を鳴らさない）。
+- 書き込み系（`vault_write` / `vault_edit` / `vault_append`）は、`.obsidian` などドットで始まる場所と、
+  `.md` `.txt` `.canvas` `.csv` 以外のファイルには書かない。`.obsidian/plugins` にコードを置かれると、
+  Obsidian を開いた端末でそのコードが動いてしまうため（読むのは今までどおりできる）。
 
 ## 環境変数
 
